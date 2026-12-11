@@ -26,17 +26,17 @@ Data and R/JAGS code for analyzing the nest-failure dataset are provided in "dat
 ## data.blackthroatedbluewarbler.nestfailure.gzip
 Data for analyzing temporal trends in warbler DFR are stored in "data.blackthroatedbluewarbler.nestfailure.gzip". The dataset is composed of 6 data sources. Each is composed of a 6-element list giving the data for each study plot. The plots are ordered as: low-elevation trailing edge, mid-elevation trailing edge, high-elevation trailing edge, low-elevation range core, mid-elevation range core, and high-elevation range core.
 ### Nnests 
-A list giving the total number of nests used in analysis for each study plot.
+List giving the total number of nests used in analysis for each study plot.
 ### Year 
-A list giving the year of each nests in Nnests. Values are standardized.
+List giving the year of each nests in Nnests. Values are standardized.
 ### z.dat
-A list of matrices giving encounter histories for each nests at each plot. Rows correspond to Nnests while columns correspond to maximum number of days during the breeding season for which nests were checked at each plot. Values of 1 denote the nest was known to be active (i.e., starting on the found date and going to the last checked alive date), values of 0 denote the nest was checked and confirmed failed, and values of NA between the first found date and last checked date indicate an unknown z-state (e.g., a nest was active one day but found failed when checked again 2 days later, leading to uncertainty in the timing of failure).
+List of matrices giving encounter histories for each nests at each plot. Rows correspond to Nnests while columns correspond to maximum number of days during the breeding season for which nests were checked at each plot. Values of 1 denote the nest was known to be active (i.e., starting on the found date and going to the last checked alive date), values of 0 denote the nest was checked and confirmed failed, and values of NA between the first found date and last checked date indicate an unknown z-state (e.g., a nest was active one day but found failed when checked again 2 days later, leading to uncertainty in the timing of failure).
 ### found
-A list giving the first found date for each nest in Nnests. Nests are known to be alive on the found date, so the model estimates the likelihood starting on the day after being found.
+List giving the first found date for each nest in Nnests. Nests are known to be alive on the found date, so the model estimates the likelihood starting on the day after being found.
 ### last
-A list giving the last date that each nest in Nnests was checked. The last value in z.dat for each nest is 1 for successful nests and 0 for failed nests.
+List giving the last date that each nest in Nnests was checked. The last value in z.dat for each nest is 1 for successful nests and 0 for failed nests.
 ### z.init
-A list providing initial values for z.dat. The dimensions are the same as z.dat, and provides initial values for the z-state in cases where values of z.dat between found and last are NA (see above).
+List providing initial values for z.dat. The dimensions are the same as z.dat, and provides initial values for the z-state in cases where values of z.dat between found and last are NA (see above).
 
 <br />
 
@@ -58,19 +58,19 @@ Data and R/JAGS code for analyzing the larval dataset are provided in "data.blac
 ## data.blackthroatedbluewarbler.foodresources.gzip
 Data for analyzing temporal trends in the counts and lengths of larvae, both across the full and late-breeding season, are stored in "data.blackthroatedbluewarbler.foodresources.gzip". The dataset is composed of 11 data sources. Each is composed of a 6-element list giving the data for each study plot. The plots are ordered as: low-elevation trailing edge, mid-elevation trailing edge, high-elevation trailing edge, low-elevation range core, mid-elevation range core, and high-elevation range core.
 ### Nperiods.c and Nperiods.l
-Lists giving the total number of bi-weekly survey periods during the breeding season at each plot. Varies from 4 (range core) to 5 (trailing edge).
+List giving the total number of bi-weekly survey periods during the breeding season at each plot. Varies from 4 (range core) to 5 (trailing edge).
 ### Ncounts.c and Ncounts.l
-Lists giving the total number of 50-leaf samples or larvae detected for the larvae count and length datasets, respectively.
+List giving the total number of 50-leaf samples or larvae detected for the larvae count and length datasets, respectively.
 ### year.c and year.l
-Lists giving the year of each 50-leaf count or detected larvae for the larvae count and length datasets, respectively. Values are standardized.
+List giving the year of each 50-leaf count or detected larvae for the larvae count and length datasets, respectively. Values are standardized.
 ### period.c and period.l
-Lists giving the bi-weekly sampling period of each 50-leaf count or detected larvae for the larvae count and length datasets, respectively.
+List giving the bi-weekly sampling period of each 50-leaf count or detected larvae for the larvae count and length datasets, respectively.
 ### Count.c
-Lists giving the number of larvae detected on each 50-leaf sample in Ncounts.c for the larvae count dataset.
+List giving the number of larvae detected on each 50-leaf sample in Ncounts.c for the larvae count dataset.
 ### Y.c
-Lists giving binary vectors denoting whether (1) or not (0) at least one larvae was detected on each 50-leaf sample in Ncounts.c for the larvae count dataset. Used for initial values.
+List giving binary vectors denoting whether (1) or not (0) at least one larvae was detected on each 50-leaf sample in Ncounts.c for the larvae count dataset. Used for initial values.
 ### Length.l
-Lists giving the measured length (mm) for each detected larvae in Ncounts.l for the larvae length dataset.
+List giving the measured length (mm) for each detected larvae in Ncounts.l for the larvae length dataset.
 
 <br />
 
@@ -90,3 +90,37 @@ Data and R/JAGS code for analyzing the larval dataset are provided in "data.blac
 (estimated.counts[period.3] * 2 + estimated.counts[period.4] * 5) / 7
 <br />
 We then modeled nestling mass via a linear model with covariate effects of DFR, larvae count, larvae length, nest ID, and brood number.
+
+<br>
+
+## data.blackthroatedbluewarbler.nestlingmass.gzip
+Data for analyzing both temporal trends and top-down/bottom-up effects on nestling mass are stored in "data.blackthroatedbluewarbler.nestlingmass.gzip". The dataset is composed of 18 data sources, the first 6 are used for the temporal-trend analysis (denoted with ".1") while the rest are used for the top-down/bottom-up analysis (denoted with ".2"). Note that sample sizes are slightly lower for the second analysis because a few nestlings had incomplete data recorded. Each data source is composed of a 6-element list giving the data for each study plot. The plots are ordered as: low-elevation trailing edge, mid-elevation trailing edge, high-elevation trailing edge, low-elevation range core, mid-elevation range core, and high-elevation range core.
+### Nnests.1 and Nnests.2
+List giving the total number of unique nests from which nestlings were weighed at each plot. This is used for estimating nest effects on mass.
+### Nind.1 and Nind.2
+List giving the total number of nestlings with data from each plot.
+### year.1 and year.2
+List giving the year for each nestling in Nind.1 or Nind.2, respectively. The first analysis utilizes a continuous time-trend and so values of year.1 are standardized. The second analysis utilizes effects of nest failure, larvae counts, and larvae lengths, which are indexed by year. As such, year.2 refers to the study year (with 1 being the first year that nestling mass was measured at the plot, see above).
+### brood.1 and brood.2
+List of binary data giving whether (1) or not (0) each nestling in Nind.1/Nind.2 was from a second brood.
+### nest.1 and nest.2
+List giving the nest ID for each nestling in Nind.1/Nind.2.
+### Mass.1 and Mass.2
+List giving the nestling mass (g) for each nestling in Nind.1/Nind.2.
+### Nyears.2
+List giving the total number of years of nestling data at each plot for the second analysis.
+### Nperiods.2
+List giving the total number of bi-weekly larvae survey periods used for estimating larvae counts/lengths during the nestling stage for each nestling. Larvae were surveyed for 5 bi-weekly periods at the trailing edge; however, the first period occurred before nestlings hatched. As such, period 1 at the trailing edge was omitted.
+### PeriodWeights.2
+List giving matrices listing, for each nestling in Nind.2 and each sampling period in Nperiods.2, the percentage of the individual's nestling period (hatch-weigh day) in the sampling period. Periods correspond to 2-5 (trailing edge) or 1-4 (range core).
+### lam.sum.2
+List giving matrices listing summary statistics of posterior samples from a previous analysis estimating daily nest failure rates in each year (rows). Columns correspond to the mean (1st), precision (2nd), and lower/upper 95% credible intervals (3rd/4th, respectively) of the posterior samples.
+### mu.C.sum.2 
+List giving 3-D arrays listing summary statistics of posterior samples from a previous analysis estimating larvae counts/50-leaf sample in each b-weekly sampling period in each year (1st dimension). The second dimension corresponds to bi-weekly sampling periods while the third dimension corresponds to summary statistics (mean, precision, and lower/upper 95% credible intervals).
+### mu.L.sum.2
+List giving 3-D arrays listing summary statistics of posterior samples from a previous analysis estimating larvae lengths (mm) in each bi-weekly sampling period in each year (1st dimension). The second dimension corresponds to bi-weekly sampling periods while the third dimension corresponds to summary statistics (mean, precision, and lower/upper 95% credible intervals).
+
+<br />
+
+## Blackthroatedbluewarbler_analysis_nestlingmass.R
+R and JAGS code for running the linear regression models on the nestling mass data.
