@@ -19,12 +19,12 @@ This repository contains data and code for analyzing the long-term black-throate
 
 # Nest Failure Analysis
 
-Data and R/JAGS code for analyzing the nest-failure dataset are provided in "data.blackthroatedbluewarbler.nestfailure.gzip" and "Blackthroatedbluewarbler_analysis_nestfailure.R", respectively. We model daily failure rates (DFR) of nests based on a known-fate model (White & Garrott. 1990. Analysis of wildlife radio-tracking data), with DFR being 1 - daily survival rate. We model the ecological state (z) of each nest (e) on each day (t) between the found date + 1 and the last checked date based on the daily failure rate (theta), which is modeled via a time-trend effect of year (R).
+Data and R/JAGS code for analyzing the nest-failure dataset are provided in "data.blackthroatedbluewarbler.nestfailure.gzip" and "Blackthroatedbluewarbler_analysis_nestfailure.R", respectively. We model daily failure rates (DFR) of nests based on a known-fate model, with DFR being 1 - daily survival rate. We model the ecological state (z) of each nest (e) on each day (t) between the found date + 1 and the last checked date based on the daily failure rate (theta), which is modeled via a time-trend effect of year (R).
 
 <br>
 
 ## data.blackthroatedbluewarbler.nestfailure.gzip
-Date for analyzing temporal trends in warbler DFR are stored in "data.blackthroatedbluewarbler.nestfailure.gzip". The dataset is composed of 6 data sources. Each is composed of a 6-element list giving the data for each study plot. The plots are ordered as: low-elevation trailing edge, mid-elevation trailing edge, high-elevation trailing edge, low-elevation range core, mid-elevation range core, and high-elevation range core.
+Data for analyzing temporal trends in warbler DFR are stored in "data.blackthroatedbluewarbler.nestfailure.gzip". The dataset is composed of 6 data sources. Each is composed of a 6-element list giving the data for each study plot. The plots are ordered as: low-elevation trailing edge, mid-elevation trailing edge, high-elevation trailing edge, low-elevation range core, mid-elevation range core, and high-elevation range core.
 ### Nnests 
 A list giving the total number of nests used in analysis for each study plot.
 ### Year 
@@ -37,3 +37,48 @@ A list giving the first found date for each nest in Nnests. Nests are known to b
 A list giving the last date that each nest in Nnests was checked. The last value in z.dat for each nest is 1 for successful nests and 0 for failed nests.
 ### z.init
 A list providing initial values for z.dat. The dimensions are the same as z.dat, and provides initial values for the z-state in cases where values of z.dat between found and last are NA (see above).
+
+<br />
+
+## Blackthroatedbluewarbler_analysis_nestfailure.R
+R and JAGS code for running the known-fate model on the nest failure data.
+
+
+<br>
+<br>
+
+----
+
+# Larvae Surveys
+
+Data and R/JAGS code for analyzing the larval dataset are provided in "data.blackthroatedbluewarbler.foodresources.gzip" and "Blackthroatedbluewarbler_analysis_foodresources.R", respectively. We analyze variation in larvae counts and larvae lengths. First, we model the number of larvae counted per 50-leaf sample based on a Zero-inflated Poisson regression. We model the probability (p) of detecting at least one larvae on 50-leaf sample (c) based on sampling-period-specific intercepts (b.0) and a linear time-trend effect (b.1) of year (R). We then model the number of larvae detected (N) based on the expected count (lam), conditional on having at least one detection (Y). We model lam similarly to p. Second, we model the length of detected larvae via linear regression. We model the length (L) of larvae g based on a mean (mu) and standard deviation, with mu calculated based on period-specific intercepts (d.1) and a time-trend effect (d.1) as above. Late-season food abundance is a primary determinant of rates of double-brooding and annual productivity for warblers in the range core; therefore, we analyzed the larval count dataset in two ways. First, we used the full dataset across the breeding season, accounting for seasonal variation in larval phenology via modeling separate intercepts for each sampling period. Second, we subset down to only data from the late breeding season (sampling periods 4 – 5 at the trailing edge and 3 – 4 at the range core), modeled using a single intercept rather than period-specific intercepts.
+
+<br>
+
+## data.blackthroatedbluewarbler.foodresources.gzip
+Data for analyzing temporal trends in the counts and lengths of larvae, both across the full and late-breeding season, are stored in "data.blackthroatedbluewarbler.foodresources.gzip". The dataset is composed of 11 data sources. Each is composed of a 6-element list giving the data for each study plot. The plots are ordered as: low-elevation trailing edge, mid-elevation trailing edge, high-elevation trailing edge, low-elevation range core, mid-elevation range core, and high-elevation range core.
+### Nperiods.c and Nperiods.l
+Lists giving the total number of bi-weekly survey periods during the breeding season at each plot. Varies from 4 (range core) to 5 (trailing edge).
+### Ncounts.c and Ncounts.l
+Lists giving the total number of 50-leaf samples or larvae detected for the larvae count and length datasets, respectively.
+### year.c and year.l
+Lists giving the year of each 50-leaf count or detected larvae for the larvae count and length datasets, respectively. Values are standardized.
+### period.c and period.l
+Lists giving the bi-weekly sampling period of each 50-leaf count or detected larvae for the larvae count and length datasets, respectively.
+### Count.c
+Lists giving the number of larvae detected on each 50-leaf sample in Ncounts.c for the larvae count dataset.
+### Y.c
+Lists giving binary vectors denoting whether (1) or not (0) at least one larvae was detected on each 50-leaf sample in Ncounts.c for the larvae count dataset. Used for initial values.
+### Length.l
+Lists giving the measured length (mm) for each detected larvae in Ncounts.l for the larvae length dataset.
+
+<br />
+
+## Blackthroatedbluewarbler_analysis_foodresources.R
+R and JAGS code for running the zero-inflated Poisson and linear regression models on the larvae count and length data, respectively.
+
+
+<br>
+<br>
+
+----
