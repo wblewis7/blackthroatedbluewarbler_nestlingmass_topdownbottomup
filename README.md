@@ -1,5 +1,5 @@
 # blackthroatedbluewarbler_nestlingmass_topdownbottomup
-R and JAGS code for: Top-down and bottom-up effects on nestling mass as a potential mechanism underlying range shifts in a montane-breeding songbird.
+R and JAGS code for: Top-down and bottom-up effects on nestling mass as a mechanism underlying range shifts in a montane-breeding songbird.
 ----
 Authors: William B. Lewis, Richard B. Chandler, Urvi Gupta, T. Scott Sillett, Michael S. Webster, and Robert J. Cooper.
 * corresponding author: William B. Lewis, University of Georgia, wblewis7@gmail.com
