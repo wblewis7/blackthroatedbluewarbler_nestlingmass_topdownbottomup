@@ -3,7 +3,7 @@
 #   studied across an elevation gradient at the trailing edge (North Carolina) 
 #   and core (New Hampshire) of the breeding range.
 # From Lewis, W. B., R. B. Chandler, U. Gupta, T. S. Sillett, M. S. Webster, and
-#   R. J. Cooper. Top-down and bottom-up effects on nestling mass as a potential
+#   R. J. Cooper. Top-down and bottom-up effects on nestling mass as a 
 #   mechanism underlying range shifts in a montane-breeding songbird.
 # Contact: Will Lewis, University of Georgia, wblewis7@gmail.com
 
